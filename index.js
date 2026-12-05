@@ -3,6 +3,11 @@ const app = express();
 const bookRoutes = require('./Routes/Bookroutes.js')
 
 app.use(express.json());
+const requestLogger = (req,res,next) => {
+    console.log(`${req.method} ${req.url}`);
+    next();
+}
+app.use(requestLogger);
 app.use(bookRoutes);
 
 const port = 3000;
