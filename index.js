@@ -171,6 +171,25 @@ app.get('/books', (req,res) => {  // this is filtering + pagination books based 
     if(available !== undefined){
         filteredBooks = filteredBooks.filter((book) => book.available === (available === 'true'));
     }
+    // Sorting the filtered books by title,author,price in ascending order
+    const sortBy = req.query.sortBy ;
+    const orderBy = req.query.orderBy || 'asc';
+    
+    const allowedFields = ['title', 'author', 'price'];
+    let filteredBooksc = [...filteredBooks];
+    
+    if(sortBy && allowedFields.includes(sortBy)){
+        filteredBooksc.sort((a,b) =>{
+            let comparison = 0;
+            if(typeof a[sortBy] === "string" ){
+            comparison = a[sortBy].localeComapare(b[sortBy]);
+            } else{
+                comparison = a[sortBy] - b[sortBy];
+            }
+            return orderBy === 'asc' ? comparison : -comparison;
+        });
+    }
+
     const page = Number(req.query.page) || 1;
     const limit= Number(req.query.limit) || 5;
 
