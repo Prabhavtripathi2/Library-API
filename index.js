@@ -182,7 +182,7 @@ app.get('/books', (req,res) => {  // this is filtering + pagination books based 
         filteredBooksc.sort((a,b) =>{
             let comparison = 0;
             if(typeof a[sortBy] === "string" ){
-            comparison = a[sortBy].localeComapare(b[sortBy]);
+            comparison = a[sortBy].localeCompare(b[sortBy]);
             } else{
                 comparison = a[sortBy] - b[sortBy];
             }
@@ -191,10 +191,10 @@ app.get('/books', (req,res) => {  // this is filtering + pagination books based 
     }
 
     const page = Number(req.query.page) || 1;
-    const limit= Number(req.query.limit) || 5;
+    const limit= Number(req.query.limit) || 10;
 
     const startIndex = (page-1)*limit;
-    const paginatedBooks = filteredBooks.slice(startIndex, startIndex + limit);
+    const paginatedBooks = filteredBooksc.slice(startIndex, startIndex + limit);
 
     res.status(200).json({
         totalBooks: filteredBooks.length,
