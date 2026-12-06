@@ -1,10 +1,11 @@
 const express = require("express");
 const router = express.Router(); // creates a separate router instance.
 const books = require("../data/books"); // imports the books data from the data/books.js file.
+const validateBook = require("../middleware/validateBook"); // imports the validateBook middleware from the middleware/validateBook.js file.
 
-router.get('/', (req,res) => {
-    res.send('Welcome to library management API');
-});
+// router.get('/', (req,res) => {
+//     res.send('Welcome to library management API');
+// });
 
 // app.get('/books', (req,res) => {  // this is filtering books based on query parameters.
 //     const { author, title, available} = req.query;
@@ -78,11 +79,11 @@ router.get('/books/:id', (req,res) => {
   
 });
 
-router.post('/books', (req,res) =>{
+router.post('/books', validateBook, (req,res) =>{
     const { title,author,price,available } = req.body;
-    if(!title || !author || typeof price !== 'number'|| price<=0){
-        return res.status(400).send({message: "Title, author and price are required"});
-    }
+    // if(!title || !author || typeof price !== 'number'|| price<=0){
+    //     return res.status(400).send({message: "Title, author and price are required"});
+    // } // moved to middleware/validateBook.js.
     const newBook = {
         id: books.length + 1,
         title,
