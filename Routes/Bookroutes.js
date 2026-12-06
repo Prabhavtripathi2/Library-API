@@ -3,9 +3,9 @@ const router = express.Router(); // creates a separate router instance.
 const books = require("../data/books"); // imports the books data from the data/books.js file.
 const validateBook = require("../middleware/validateBook"); // imports the validateBook middleware from the middleware/validateBook.js file.
 
-router.get('/', (req,res) => {
-    res.send('Welcome to library management API');
-});
+// router.get('/', (req,res) => {
+//     res.send('Welcome to library management API');
+// });
 
 // app.get('/books', (req,res) => {  // this is filtering books based on query parameters.
 //     const { author, title, available} = req.query;

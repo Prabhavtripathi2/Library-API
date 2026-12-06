@@ -1,6 +1,8 @@
+require("dotenv").config();  // this line loads the environment variables from the .env file into process.env
 const express = require('express');
 const app = express();
 const bookRoutes = require('./Routes/Bookroutes.js')
+const errorHandler = require('./middleware/errorHandler.js');
 
 app.use(express.json());
 const requestLogger = (req,res,next) => {
@@ -9,11 +11,12 @@ const requestLogger = (req,res,next) => {
 }
 app.use(requestLogger);
 app.use(bookRoutes);
+app.use(errorHandler);  // this is a global error handler middleware, it will catch any errors that occur in the routes and send a response to the client.
 
-const port = 3000;
+const PORT = process.env.PORT || 3000;  // this line gets the PORT from the environment variables, if not found it will use 3000 as default.
 
-app.listen(port, () => {
-    console.log(`Server is running on port ${port}`);
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
 });
 
 
