@@ -7,11 +7,11 @@ const app = express();
 const bookRoutes = require('./Routes/Bookroutes.js');
 const authRoutes = require('./auth/authRoutes.js');
 const errorHandler = require('./middleware/errorHandler.js');
-
+const seedAdmin = require('./utils/seedAdmin.js'); // seed the admin account when the server starts
 app.use(express.json());
 
 const requestLogger = (req, res, next) => {
-    console.log(`${req.method} ${req.url}`);
+    // console.log(`${req.method} ${req.url}`);
     next();
 };
 
@@ -24,7 +24,13 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
-});
+seedAdmin()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`Server is running on port ${PORT}`);
+        });
+    })
+    .catch(error => {
+        console.error("Admin seeding failed:", error);
+    });
 

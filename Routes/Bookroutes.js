@@ -2,27 +2,12 @@ const express = require("express");
 const router = express.Router(); // creates a separate router instance.
 const books = require("../data/books"); // imports the books data from the data/books.js file.
 const validateBook = require("../middleware/validateBook"); // imports the validateBook middleware from the middleware/validateBook.js file.
+const authMiddleware = require("../middleware/authmiddleware"); // imports the authMiddleware from the middleware/authmiddleware.js file.   
+const authorizeRole = require("../middleware/authorizeRole"); // imports the authorizeRole middleware from the middleware/authorizeRole.js file.    
 
-// router.get('/', (req,res) => {
-//     res.send('Welcome to library management API');
-// });
 
-// app.get('/books', (req,res) => {  // this is filtering books based on query parameters.
-//     const { author, title, available} = req.query;
-//     let filteredBooks = books;
-//     if(author){
-//         filteredBooks = filteredBooks.filter((book) => book.author.toLowerCase().includes(author.toLowerCase()));
-//     }
-//     if(title){
-//         filteredBooks = filteredBooks.filter((book) => book.title.toLowerCase().includes(title.toLowerCase()));
-//     }
-//     if(available !== undefined){
-//         filteredBooks = filteredBooks.filter((book) => book.available === (available === 'true'));
-//     }
-//     res.status(200).send(filteredBooks);
 
-// });
-router.get('/books', (req,res) => {  // this is filtering + pagination books based on query parameters.
+router.get('/books', authMiddleware, (req,res) => {  // this is filtering + pagination books based on query parameters.
     const { author, title, available} = req.query;
     let filteredBooks = books;
     if(author){
@@ -167,7 +152,7 @@ router.patch('/books/:id', (req,res) =>{
 
 });
 
-router.delete('/books/:id', (req,res) => {
+router.delete('/books/:id', authMiddleware, authorizeRole("admin"), (req,res) => {
     const id = Number(req.params.id);
     const index = books.findIndex(b => b.id === id);
       if (index === -1) {
