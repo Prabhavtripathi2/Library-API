@@ -1,5 +1,6 @@
 
 require("dotenv").config();
+const connectDB = require("./config/db");
 
 const express = require('express');
 const app = express();
@@ -24,13 +25,16 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 
-seedAdmin()
+
+connectDB()
+    .then( () => seedAdmin())
     .then(() => {
         app.listen(PORT, () => {
             console.log(`Server is running on port ${PORT}`);
         });
     })
     .catch(error => {
-        console.error("Admin seeding failed:", error);
+        console.error("Application startup failed:", error);
+        process.exit(1);
     });
 
