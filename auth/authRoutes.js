@@ -3,10 +3,15 @@ const router = express.Router();
 const User = require("../models/user");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-
+const seedAdmin = require("../utils/seedAdmin");
 const jwtSecret = process.env.JWT_SECRET;
+if (!jwtSecret) {
+    throw new Error("JWT_SECRET is missing from environment variables");
+}
+const validateUser = require("../middleware/validateUser");
+const authLimiter = require("../middleware/authLimiter");
 
-router.post("/register", async (req, res) => {
+router.post("/register", authLimiter, validateUser, async (req, res) => {
   try {
 
     const { name, email, password } = req.body;
@@ -45,7 +50,7 @@ router.post("/register", async (req, res) => {
 
 });
 
-router.post("/login", async (req, res) => {
+router.post("/login",authLimiter, async (req, res) => {
   try {
     const { email, password } = req.body;
     if (!email || !password) {
@@ -79,6 +84,11 @@ router.post("/login", async (req, res) => {
     });
 
   } catch (error) {
+     if (error.code === 11000) {
+        return res.status(409).json({
+            message: "User already exists"
+        });
+    }
     next(error);
   }
 
